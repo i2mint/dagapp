@@ -10,6 +10,7 @@ from meshed.itools import successors
 from lined import iterize
 
 import inspect
+import re
 from functools import partial
 from inspect import Parameter
 from types import UnionType
@@ -380,7 +381,20 @@ def _input_readers(dag, values, arg_types, *, is_static=False):
 def _default_readers(dag, *, is_static=False):
     (config,) = get_default_configs([dag])
     values = get_root_values(dag)
-    return _input_readers(dag, values, config["arg_types"], is_static=is_static)
+    if is_static:
+        for name in dag.sig.names:
+            annotation = str(dag.sig.annotations.get(name))
+            if "typing.Mapping" in annotation and not values.get(name):
+                # (what the static pages always read for these)
+                values[name] = DFLT_VALS[Mapping[str, int]]
+    readers = _input_readers(dag, values, config["arg_types"], is_static=is_static)
+    return {name: partial(_held_or_read, name, read) for name, read in readers.items()}
+
+
+def _held_or_read(name, read):
+    """What a page of one's own holds as a dict under ``name``, else what ``read`` gives"""
+    held = st.session_state.get(name)
+    return held if isinstance(held, Mapping) else read()
 
 
 def _value_of(name, readers):
@@ -401,19 +415,22 @@ def _read_list(name, first, annotation):
     held = st.session_state[name]
     if not isinstance(held, str):  # a range slider, a multiselect...
         return held
-    if held in (
-        _list_text(first),
-        str(first),
-    ):  # as text, some lists aren't what they were
+    if held in (_list_text(first), str(first)):  # as text, some lists change
         return copy(first)
-    item_types = get_type_args(annotation)
+    item_types = [t for t in get_type_args(annotation) if t is not ...]
     item_type = item_types[0] if len(item_types) == 1 else None
     if first and all(isinstance(item, str) for item in first):
         item_type = str
     is_text = item_type is str
-    items = (item.strip() for item in held.strip("[]()").split(","))
+    items = (item.strip() for item in _unbracketed(held).split(","))
     mk = getattr(first, "_make", type(first))  # (that of a namedtuple)
     return mk(item if is_text else _plain_value(item) for item in items if item)
+
+
+def _unbracketed(text):
+    """The text without the brackets around all of it"""
+    match = re.fullmatch(r"\s*(?:\[([^\[\]()]*)\]|\(([^\[\]()]*)\))\s*", text)
+    return text if match is None else match[1] or match[2] or ""
 
 
 def _first_input(value, arg_type):

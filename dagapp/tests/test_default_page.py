@@ -336,5 +336,50 @@ def test_what_is_typed_in_a_tuple_keeps_its_type():
         assert read((1, "a"), tuple[int, str]) == (2, "b")
         assert read(Pair(1, "a"), None) == Pair(2, "b")
         assert read([1], list[int]) == [2, "b"]
+        assert read((), tuple[str, ...]) == ("2", "b")
+    with patch.object(utils.st, "session_state", {"x": "f(x), [b] (c)"}):
+        assert read(["a"], list) == ["f(x)", "[b] (c)"]
     with patch.object(utils.st, "session_state", {"x": "[3, 4]"}):
         assert (read([1], list), read([3, 4], list)) == ([3, 4], [3, 4])
+
+
+def test_a_dict_that_a_page_of_ones_own_holds_wins_over_inputs_named_like_its_items():
+    def page():
+        import streamlit as st
+        from meshed import DAG
+        from dagapp.utils import get_funcs, reload_nodes
+
+        def total(x: dict = {"a": 1, "b": 2}):  # noqa: B006
+            return sum(x.values())
+
+        percents = {k: st.number_input(k, value=50, key=f"x_{k}") for k in "ab"}
+        st.session_state["x"] = {k: v / 100 for k, v in percents.items()}
+        dag = DAG([total])
+        reload_nodes(dag, get_funcs(dag))
+
+    app = AppTest.from_function(page, default_timeout=30).run()
+    assert not app.exception, app.exception
+    assert app.session_state["total"] == 1
+
+
+@pytest.mark.parametrize("has_default", [False, True])
+def test_counts_of_a_static_page_of_ones_own_are_read_from_their_inputs(has_default):
+    def page(has_default):
+        import typing
+        import streamlit as st
+        from meshed import DAG
+        from dagapp.utils import get_funcs, get_nodes, update_static_nodes
+
+        def total(m: typing.Mapping[str, int]):
+            return sum(m.values())
+
+        if has_default:
+            total.__defaults__ = (None,)
+        for key in ("tp", "fn", "fp", "tn"):
+            st.number_input(key, value=6, key=f"m_{key}")
+        dag = DAG([total])
+        update_static_nodes(dag, get_nodes(dag), get_funcs(dag), st.container())
+
+    app = AppTest.from_function(page, args=(has_default,), default_timeout=30).run()
+    assert not app.exception, app.exception
+    assert app.session_state["total"] == 24

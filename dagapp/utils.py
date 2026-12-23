@@ -1,14 +1,20 @@
 """Utils"""
 
+from copy import copy
+
 import numpy as np
 import pandas as pd
 import streamlit as st
-from collections.abc import Mapping, Iterable
+from collections.abc import Hashable, Mapping, Iterable
 from meshed.itools import successors
 from lined import iterize
 
 import inspect
+import re
+from functools import partial
 from inspect import Parameter
+from types import UnionType
+from typing import Literal, Union, get_args as get_type_args, get_origin
 
 try:
     from i2 import is_not_set
@@ -34,9 +40,12 @@ def _has_default(param: Parameter) -> bool:
 DFLT_VALS = {
     int: 0,
     float: 0.0,
-    Iterable[int]: "0,0,0,0",
+    Iterable[int]: [0, 0, 0, 0],
     Mapping[str, int]: dict(tp=0, fn=0, fp=0, tn=0),
     bool: False,
+    str: "",
+    list: [],
+    dict: {},
 }
 
 DFLT_ANNOT_ARGTYPE_MAP = {
@@ -47,6 +56,42 @@ DFLT_ANNOT_ARGTYPE_MAP = {
     list: "list",
     dict: "dict",
 }
+
+
+def _plain_type(annotation):
+    """The type to choose an input by, for annotations that aren't plain types.
+
+    >>> from typing import Optional
+    >>> [_plain_type(a).__name__ for a in (list[int], Optional[str], Literal["a"], "int")]
+    ['list', 'str', 'str', 'int']
+    >>> _plain_type(Iterable[str]), _plain_type(Mapping)
+    (<class 'list'>, <class 'dict'>)
+    """
+    if isinstance(annotation, str):  # from __future__ import annotations
+        types = {type_.__name__: type_ for type_ in DFLT_ANNOT_ARGTYPE_MAP}
+        return types.get(annotation, annotation)
+    origin = get_origin(annotation)
+    if origin in (Union, UnionType):
+        types = [t for t in get_type_args(annotation) if t is not type(None)]
+        return _plain_type(types[0])
+    if origin is Literal:
+        return type(get_type_args(annotation)[0])
+    type_ = origin or annotation
+    if isinstance(type_, type) and inspect.isabstract(type_):  # Iterable, Mapping...
+        plain = dict if issubclass(type_, Mapping) else list
+        try:
+            return plain if issubclass(plain, type_) else type_
+        except TypeError:  # a Protocol that isn't made for this check
+            return type_
+    return type_
+
+
+def _for_annotation(table, annotation, default):
+    """The value of ``table`` for ``annotation``, or for its plain type, or ``default``"""
+    if isinstance(annotation, Hashable) and annotation in table:
+        return table[annotation]
+    return table.get(_plain_type(annotation), default)
+
 
 ARG_TYPE_WIDGET_MAP = {
     "num": st.number_input,
@@ -182,16 +227,28 @@ def update_static_nodes(dag, nodes, funcs, col):
     """
     Updates the non-root nodes for a static DAG factory
     """
+    _update_static_nodes(dag, nodes, funcs, col, _default_readers(dag, is_static=True))
+
+
+def _update_static_nodes(dag, nodes, funcs, col, readers):
+    computed = {}  # (a dict isn't put in the session: another page may have its name)
     with col:
         for node in [node for node in nodes if node not in dag.roots]:
-            kwargs = get_kwargs(node, funcs)
-            val = funcs[node].func(**kwargs)
+            names = funcs[node].sig.names
+            val = funcs[node].func(
+                **{
+                    name: computed[name]
+                    if name in computed
+                    else _value_of(name, readers)
+                    for name in names
+                }
+            )
+            computed[node] = val
             if isinstance(val, dict):
-                for key in val.keys():
-                    st.session_state[f"{node}_{key}"] = val[key]
                 with st.expander(node):
                     for key in val.keys():
-                        st.write(f"{key}: {st.session_state[f'{node}_{key}']}")
+                        st.session_state[f"{node}_{key}"] = val[key]
+                        st.write(f"{key}: {val[key]}")
             else:
                 st.session_state[node] = val
                 st.write(f"{node}: {st.session_state[node]}")
@@ -201,12 +258,13 @@ def static_factory(dag, nodes, funcs, values, arg_types, ranges, col):
     """
     Displays the root nodes of a dag
     """
+    readers = _input_readers(dag, values, arg_types, is_static=True)
     with col:
         for node in dag.sig.names:
             st_kwargs = dict(
-                value=values[node],
-                on_change=update_static_nodes,
-                args=(dag, nodes, funcs, col),
+                value=_first_input(values[node], arg_types.get(node)),
+                on_change=_update_static_nodes,
+                args=(dag, nodes, funcs, col, readers),
                 key=node,
             )
             display_node(node, arg_types, ranges, values, st_kwargs)
@@ -252,17 +310,20 @@ def display_factory(dag, nodes, funcs, values, arg_types, ranges, col):
     """
     Display the nodes of a dag with number of slider inputs
     """
+    readers = _input_readers(dag, values, arg_types)
     with col:
         for node in nodes:
             st_kwargs = dict(
-                value=values[node],
-                on_change=update_nodes,
-                args=(dag, node, funcs),
+                value=_first_input(values[node], arg_types.get(node)),
+                on_change=_update_nodes,
+                args=(dag, node, funcs, readers),
                 key=node,
             )
             display_node(node, arg_types, ranges, values, st_kwargs)
         st.button(
-            "Reload DAG from root nodes", on_click=reload_nodes, args=(dag, funcs)
+            "Reload DAG from root nodes",
+            on_click=_reload_nodes,
+            args=(dag, funcs, readers),
         )
 
 
@@ -270,28 +331,136 @@ def reload_nodes(dag, funcs):
     """
     Updates all nodes based on the values of the root nodes
     """
-    for node in dag.var_nodes:
-        if node not in dag.roots:
-            st.session_state[node] = _compute_node_value(node, funcs)
+    _reload_nodes(dag, funcs, _default_readers(dag))
+
+
+def _reload_nodes(dag, funcs, readers):
+    _recompute([x for x in dag.var_nodes if x not in dag.roots], funcs, readers)
 
 
 def update_nodes(dag, node_ch, funcs):
     """
-    Updates successors of a changed node
+    Updates successors of a changed node, each after the nodes it depends on
     """
-    sub_nodes = [
-        node for node in list(successors(dag.graph, node_ch)) if isinstance(node, str)
-    ]
-
-    for node in sub_nodes:
-        st.session_state[node] = _compute_node_value(node, funcs)
+    _update_nodes(dag, node_ch, funcs, _default_readers(dag))
 
 
-def _compute_node_value(node, funcs):
+def _update_nodes(dag, node_ch, funcs, readers):
+    to_update = set(successors(dag.graph, node_ch))
+    _recompute([x for x in dag.var_nodes if x in to_update], funcs, readers)
+
+
+def _recompute(nodes, funcs, readers):
+    for node in nodes:
+        st.session_state[node] = _compute_node_value(node, funcs, readers)
+
+
+def _input_readers(dag, values, arg_types, *, is_static=False):
+    """
+    For each root whose value isn't what its input holds, the function that reads it:
+    a list is edited as text, and a dict has an input for each of its values.
+
+    :param values: The first value of each node
+    :param arg_types: The type of input of each root
+    :param is_static: Whether it is for a static page
+    """
+    readers = {}
+    for name in dag.sig.names:
+        first = values.get(name)
+        annotation = dag.sig.annotations.get(name)
+        if isinstance(first, Mapping) and arg_types.get(name) == "dict":
+            readers[name] = partial(_read_dict, name, first)
+        elif isinstance(first, (list, tuple)):
+            readers[name] = partial(_read_list, name, first, annotation)
+        elif is_static and "typing.Iterable" in str(annotation):
+            # static pages read the text of these as a list even if a text is the default
+            readers[name] = partial(_read_list, name, [], annotation)
+    return readers
+
+
+def _default_readers(dag, *, is_static=False):
+    (config,) = get_default_configs([dag])
+    values = get_root_values(dag)
+    if is_static:
+        for name in dag.sig.names:
+            annotation = str(dag.sig.annotations.get(name))
+            if "typing.Mapping" in annotation and not values.get(name):
+                # (what the static pages always read for these)
+                values[name] = DFLT_VALS[Mapping[str, int]]
+    readers = _input_readers(dag, values, config["arg_types"], is_static=is_static)
+    return {name: partial(_held_or_read, name, read) for name, read in readers.items()}
+
+
+def _held_or_read(name, read):
+    """What a page of one's own holds as a dict under ``name``, else what ``read`` gives"""
+    held = st.session_state.get(name)
+    return held if isinstance(held, Mapping) else read()
+
+
+def _value_of(name, readers):
+    """The value of an input or a node; a KeyError if the page doesn't have it"""
+    return readers[name]() if name in readers else st.session_state[name]
+
+
+def _read_dict(name, first):
+    keys = {k: f"{name}_{k}" for k in first}
+    if not first:
+        return st.session_state.get(name, {})
+    if all(key in st.session_state for key in keys.values()):
+        return {k: st.session_state[key] for k, key in keys.items()}
+    return st.session_state[name]
+
+
+def _read_list(name, first, annotation):
+    held = st.session_state[name]
+    if not isinstance(held, str):  # a range slider, a multiselect...
+        return held
+    if held in (_list_text(first), str(first)):  # as text, some lists change
+        return copy(first)
+    item_types = [t for t in get_type_args(annotation) if t is not ...]
+    item_type = item_types[0] if len(item_types) == 1 else None
+    if first and all(isinstance(item, str) for item in first):
+        item_type = str
+    is_text = item_type is str
+    items = (item.strip() for item in _unbracketed(held).split(","))
+    mk = getattr(first, "_make", type(first))  # (that of a namedtuple)
+    return mk(item if is_text else _plain_value(item) for item in items if item)
+
+
+def _unbracketed(text):
+    """The text without the brackets around all of it"""
+    match = re.fullmatch(r"\s*(?:\[([^\[\]()]*)\]|\(([^\[\]()]*)\))\s*", text)
+    return text if match is None else match[1] or match[2] or ""
+
+
+def _first_input(value, arg_type):
+    """What an input of type ``arg_type`` shows for ``value``: a list is edited as text"""
+    is_text = arg_type in ("list", "text") and isinstance(value, (list, tuple))
+    return _list_text(value) if is_text else value
+
+
+def _list_text(items):
+    return ", ".join(map(str, items))
+
+
+def _plain_value(text):
+    """
+    >>> [_plain_value(x) for x in ("1", "1.5", "True", "a")]
+    [1, 1.5, True, 'a']
+    """
+    for read in (int, float):
+        try:
+            return read(text)
+        except ValueError:
+            pass
+    return {"True": True, "False": False, "None": None}.get(text, text)
+
+
+def _compute_node_value(node, funcs, readers):
     """
     Compute the value for `node` by calling its function using positional
     arguments for POSITIONAL_ONLY parameters and keyword arguments for the
-    remaining parameters. Values are taken from `st.session_state`.
+    remaining parameters. Values are taken from the inputs of the page.
     """
     func_node = funcs[node]
     func = func_node.func
@@ -299,25 +468,23 @@ def _compute_node_value(node, funcs):
     args = []
     kwargs = {}
     for name, param in sig.parameters.items():
-        # If the parameter isn't present in session state but has a default,
-        # omit it so the function can use its default value.
-        if name not in st.session_state:
+        try:
+            value = _value_of(name, readers)
+        except KeyError:
+            # If the parameter isn't on the page but has a default,
+            # omit it so the function can use its default value.
             if _has_default(param):
                 continue
-            # preserve previous behaviour: accessing missing keys will raise
-            # the same KeyError as before
-            _ = st.session_state[name]
+            raise
 
         if param.kind == Parameter.POSITIONAL_ONLY:
-            args.append(st.session_state[name])
-        elif param.kind == Parameter.VAR_POSITIONAL:
-            # expect an iterable in session_state[name]
-            args.extend(st.session_state.get(name, ()))
-        elif param.kind == Parameter.VAR_KEYWORD:
-            # expect a mapping in session_state[name]
-            kwargs.update(st.session_state.get(name, {}))
+            args.append(value)
+        elif param.kind == Parameter.VAR_POSITIONAL:  # expect an iterable
+            args.extend(value)
+        elif param.kind == Parameter.VAR_KEYWORD:  # expect a mapping
+            kwargs.update(value)
         else:
-            kwargs[name] = st.session_state[name]
+            kwargs[name] = value
 
     return func(*args, **kwargs)
 
@@ -338,9 +505,12 @@ def get_root_values(dag):
             if dflt is not None:
                 root_defaults[name] = dflt
         elif name in dag.sig.annotations:
-            root_defaults[name] = DFLT_VALS[dag.sig.annotations[name]]
+            annotation = dag.sig.annotations[name]
+            root_defaults[name] = _for_annotation(DFLT_VALS, annotation, 0.0)
         else:
             root_defaults[name] = 0.0
+        if isinstance(root_defaults.get(name), (list, dict)):  # functions may change it
+            root_defaults[name] = copy(root_defaults[name])
     return root_defaults
 
 
@@ -407,9 +577,9 @@ def get_default_configs(dags):
         config = {"arg_types": {}}
         for node in dag.roots:
             if node in dag.sig.annotations:
-                config["arg_types"][node] = DFLT_ANNOT_ARGTYPE_MAP[
-                    dag.sig.annotations[node]
-                ]
+                config["arg_types"][node] = _for_annotation(
+                    DFLT_ANNOT_ARGTYPE_MAP, dag.sig.annotations[node], "num"
+                )
             else:
                 config["arg_types"][node] = "num"
         configs.append(config)

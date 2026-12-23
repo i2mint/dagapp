@@ -29,6 +29,7 @@ classifiers = [
 ]
 authors = []
 dependencies = [
+    "graphviz",
     "meshed",
     "i2",
     "streamlit",

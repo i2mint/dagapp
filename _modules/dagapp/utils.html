@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -28,20 +27,21 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/epythet.css?v=37570c72" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=842aa08f"></script>
+    <script src="../../_static/documentation_options.js?v=20522496"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -409,8 +409,9 @@ window.runMermaid = runMermaid;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.22" />
+  <meta name="docsearch:version" content="0.1.23" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -458,7 +459,7 @@ window.runMermaid = runMermaid;</script>
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -509,7 +510,7 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -520,15 +521,15 @@ window.runMermaid = runMermaid;</script>
         <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -554,7 +555,7 @@ window.runMermaid = runMermaid;</script>
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -575,7 +576,7 @@ window.runMermaid = runMermaid;</script>
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -610,15 +611,15 @@ window.runMermaid = runMermaid;</script>
           <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -673,7 +674,7 @@ window.runMermaid = runMermaid;</script>
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -699,15 +700,21 @@ window.runMermaid = runMermaid;</script>
   <h1>Source code for dagapp.utils</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Utils"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">streamlit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hashable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">meshed.itools</span><span class="w"> </span><span class="kn">import</span> <span class="n">successors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">lined</span><span class="w"> </span><span class="kn">import</span> <span class="n">iterize</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnionType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">get_args</span> <span class="k">as</span> <span class="n">get_type_args</span><span class="p">,</span> <span class="n">get_origin</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">i2</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_not_set</span>
@@ -733,9 +740,12 @@ window.runMermaid = runMermaid;</script>
 <span class="n">DFLT_VALS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="nb">int</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
     <span class="nb">float</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span> <span class="s2">"0,0,0,0"</span><span class="p">,</span>
+    <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
     <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">tp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fn</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tn</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
     <span class="nb">bool</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="nb">str</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="nb">list</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="nb">dict</span><span class="p">:</span> <span class="p">{},</span>
 <span class="p">}</span>
 
 <span class="n">DFLT_ANNOT_ARGTYPE_MAP</span> <span class="o">=</span> <span class="p">{</span>
@@ -746,6 +756,42 @@ window.runMermaid = runMermaid;</script>
     <span class="nb">list</span><span class="p">:</span> <span class="s2">"list"</span><span class="p">,</span>
     <span class="nb">dict</span><span class="p">:</span> <span class="s2">"dict"</span><span class="p">,</span>
 <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plain_type</span><span class="p">(</span><span class="n">annotation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The type to choose an input by, for annotations that aren't plain types.</span>
+
+<span class="sd">    &gt;&gt;&gt; from typing import Optional</span>
+<span class="sd">    &gt;&gt;&gt; [_plain_type(a).__name__ for a in (list[int], Optional[str], Literal["a"], "int")]</span>
+<span class="sd">    ['list', 'str', 'str', 'int']</span>
+<span class="sd">    &gt;&gt;&gt; _plain_type(Iterable[str]), _plain_type(Mapping)</span>
+<span class="sd">    (&lt;class 'list'&gt;, &lt;class 'dict'&gt;)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># from __future__ import annotations</span>
+        <span class="n">types</span> <span class="o">=</span> <span class="p">{</span><span class="n">type_</span><span class="o">.</span><span class="vm">__name__</span><span class="p">:</span> <span class="n">type_</span> <span class="k">for</span> <span class="n">type_</span> <span class="ow">in</span> <span class="n">DFLT_ANNOT_ARGTYPE_MAP</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="n">annotation</span><span class="p">)</span>
+    <span class="n">origin</span> <span class="o">=</span> <span class="n">get_origin</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">origin</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Union</span><span class="p">,</span> <span class="n">UnionType</span><span class="p">):</span>
+        <span class="n">types</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">get_type_args</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">_plain_type</span><span class="p">(</span><span class="n">types</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">origin</span> <span class="ow">is</span> <span class="n">Literal</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">get_type_args</span><span class="p">(</span><span class="n">annotation</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">type_</span> <span class="o">=</span> <span class="n">origin</span> <span class="ow">or</span> <span class="n">annotation</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">type_</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isabstract</span><span class="p">(</span><span class="n">type_</span><span class="p">):</span>  <span class="c1"># Iterable, Mapping...</span>
+        <span class="n">plain</span> <span class="o">=</span> <span class="nb">dict</span> <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">type_</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">plain</span> <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">plain</span><span class="p">,</span> <span class="n">type_</span><span class="p">)</span> <span class="k">else</span> <span class="n">type_</span>
+        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>  <span class="c1"># a Protocol that isn't made for this check</span>
+            <span class="k">return</span> <span class="n">type_</span>
+    <span class="k">return</span> <span class="n">type_</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_for_annotation</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">annotation</span><span class="p">,</span> <span class="n">default</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The value of ``table`` for ``annotation``, or for its plain type, or ``default``"""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="n">Hashable</span><span class="p">)</span> <span class="ow">and</span> <span class="n">annotation</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">table</span><span class="p">[</span><span class="n">annotation</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_plain_type</span><span class="p">(</span><span class="n">annotation</span><span class="p">),</span> <span class="n">default</span><span class="p">)</span>
+
 
 <span class="n">ARG_TYPE_WIDGET_MAP</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"num"</span><span class="p">:</span> <span class="n">st</span><span class="o">.</span><span class="n">number_input</span><span class="p">,</span>
@@ -904,20 +950,32 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Updates the non-root nodes for a static DAG factory</span>
 <span class="sd">    """</span>
+    <span class="n">_update_static_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">_default_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">is_static</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_static_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
+    <span class="n">computed</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># (a dict isn't put in the session: another page may have its name)</span>
     <span class="k">with</span> <span class="n">col</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="p">[</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">roots</span><span class="p">]:</span>
-            <span class="n">kwargs</span> <span class="o">=</span> <span class="n">get_kwargs</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span>
-            <span class="n">val</span> <span class="o">=</span> <span class="n">funcs</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="n">funcs</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">names</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="n">funcs</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="o">.</span><span class="n">func</span><span class="p">(</span>
+                <span class="o">**</span><span class="p">{</span>
+                    <span class="n">name</span><span class="p">:</span> <span class="n">computed</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">computed</span>
+                    <span class="k">else</span> <span class="n">_value_of</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">readers</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="n">computed</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">val</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                    <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
                 <span class="k">with</span> <span class="n">st</span><span class="o">.</span><span class="n">expander</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
                     <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">val</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-                        <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+                        <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">val</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
-                <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
-
+                <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">node</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="static_factory">
@@ -926,12 +984,13 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Displays the root nodes of a dag</span>
 <span class="sd">    """</span>
+    <span class="n">readers</span> <span class="o">=</span> <span class="n">_input_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">arg_types</span><span class="p">,</span> <span class="n">is_static</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">with</span> <span class="n">col</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
             <span class="n">st_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
-                <span class="n">value</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="n">node</span><span class="p">],</span>
-                <span class="n">on_change</span><span class="o">=</span><span class="n">update_static_nodes</span><span class="p">,</span>
-                <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">col</span><span class="p">),</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">_first_input</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">node</span><span class="p">],</span> <span class="n">arg_types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span>
+                <span class="n">on_change</span><span class="o">=</span><span class="n">_update_static_nodes</span><span class="p">,</span>
+                <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">readers</span><span class="p">),</span>
                 <span class="n">key</span><span class="o">=</span><span class="n">node</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">display_node</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">arg_types</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">st_kwargs</span><span class="p">)</span></div>
@@ -983,17 +1042,20 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Display the nodes of a dag with number of slider inputs</span>
 <span class="sd">    """</span>
+    <span class="n">readers</span> <span class="o">=</span> <span class="n">_input_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">arg_types</span><span class="p">)</span>
     <span class="k">with</span> <span class="n">col</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
             <span class="n">st_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
-                <span class="n">value</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="n">node</span><span class="p">],</span>
-                <span class="n">on_change</span><span class="o">=</span><span class="n">update_nodes</span><span class="p">,</span>
-                <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">),</span>
+                <span class="n">value</span><span class="o">=</span><span class="n">_first_input</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">node</span><span class="p">],</span> <span class="n">arg_types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">)),</span>
+                <span class="n">on_change</span><span class="o">=</span><span class="n">_update_nodes</span><span class="p">,</span>
+                <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">),</span>
                 <span class="n">key</span><span class="o">=</span><span class="n">node</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">display_node</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">arg_types</span><span class="p">,</span> <span class="n">ranges</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">st_kwargs</span><span class="p">)</span>
         <span class="n">st</span><span class="o">.</span><span class="n">button</span><span class="p">(</span>
-            <span class="s2">"Reload DAG from root nodes"</span><span class="p">,</span> <span class="n">on_click</span><span class="o">=</span><span class="n">reload_nodes</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span>
+            <span class="s2">"Reload DAG from root nodes"</span><span class="p">,</span>
+            <span class="n">on_click</span><span class="o">=</span><span class="n">_reload_nodes</span><span class="p">,</span>
+            <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">),</span>
         <span class="p">)</span></div>
 
 
@@ -1004,32 +1066,140 @@ window.runMermaid = runMermaid;</script>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Updates all nodes based on the values of the root nodes</span>
 <span class="sd">    """</span>
-    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">var_nodes</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">node</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">roots</span><span class="p">:</span>
-            <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compute_node_value</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span></div>
+    <span class="n">_reload_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">_default_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">))</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reload_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
+    <span class="n">_recompute</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">var_nodes</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">roots</span><span class="p">],</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="update_nodes">
 <a class="viewcode-back" href="../../_autosummary/dagapp.utils.html#dagapp.utils.update_nodes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">update_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">node_ch</span><span class="p">,</span> <span class="n">funcs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Updates successors of a changed node</span>
+<span class="sd">    Updates successors of a changed node, each after the nodes it depends on</span>
 <span class="sd">    """</span>
-    <span class="n">sub_nodes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">successors</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">node_ch</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
-    <span class="p">]</span>
-
-    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">sub_nodes</span><span class="p">:</span>
-        <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compute_node_value</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span></div>
+    <span class="n">_update_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">node_ch</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">_default_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">))</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_compute_node_value</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_nodes</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">node_ch</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
+    <span class="n">to_update</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">successors</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">node_ch</span><span class="p">))</span>
+    <span class="n">_recompute</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">var_nodes</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">to_update</span><span class="p">],</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_recompute</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">_compute_node_value</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_input_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">arg_types</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">is_static</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    For each root whose value isn't what its input holds, the function that reads it:</span>
+<span class="sd">    a list is edited as text, and a dict has an input for each of its values.</span>
+
+<span class="sd">    :param values: The first value of each node</span>
+<span class="sd">    :param arg_types: The type of input of each root</span>
+<span class="sd">    :param is_static: Whether it is for a static page</span>
+<span class="sd">    """</span>
+    <span class="n">readers</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">annotation</span> <span class="o">=</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="n">arg_types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"dict"</span><span class="p">:</span>
+            <span class="n">readers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_read_dict</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+            <span class="n">readers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_read_list</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">annotation</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">is_static</span> <span class="ow">and</span> <span class="s2">"typing.Iterable"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">annotation</span><span class="p">):</span>
+            <span class="c1"># static pages read the text of these as a list even if a text is the default</span>
+            <span class="n">readers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_read_list</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="p">[],</span> <span class="n">annotation</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">readers</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">is_static</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="p">(</span><span class="n">config</span><span class="p">,)</span> <span class="o">=</span> <span class="n">get_default_configs</span><span class="p">([</span><span class="n">dag</span><span class="p">])</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">get_root_values</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_static</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
+            <span class="n">annotation</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+            <span class="k">if</span> <span class="s2">"typing.Mapping"</span> <span class="ow">in</span> <span class="n">annotation</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+                <span class="c1"># (what the static pages always read for these)</span>
+                <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">DFLT_VALS</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span>
+    <span class="n">readers</span> <span class="o">=</span> <span class="n">_input_readers</span><span class="p">(</span><span class="n">dag</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"arg_types"</span><span class="p">],</span> <span class="n">is_static</span><span class="o">=</span><span class="n">is_static</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">partial</span><span class="p">(</span><span class="n">_held_or_read</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">read</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">read</span> <span class="ow">in</span> <span class="n">readers</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_held_or_read</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">read</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What a page of one's own holds as a dict under ``name``, else what ``read`` gives"""</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">held</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">held</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="n">read</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_value_of</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The value of an input or a node; a KeyError if the page doesn't have it"""</span>
+    <span class="k">return</span> <span class="n">readers</span><span class="p">[</span><span class="n">name</span><span class="p">]()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">readers</span> <span class="k">else</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_dict</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">first</span><span class="p">):</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">first</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">first</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">key</span> <span class="ow">in</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_list</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">annotation</span><span class="p">):</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">held</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># a range slider, a multiselect...</span>
+        <span class="k">return</span> <span class="n">held</span>
+    <span class="k">if</span> <span class="n">held</span> <span class="ow">in</span> <span class="p">(</span><span class="n">_list_text</span><span class="p">(</span><span class="n">first</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">first</span><span class="p">)):</span>  <span class="c1"># as text, some lists change</span>
+        <span class="k">return</span> <span class="n">copy</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+    <span class="n">item_types</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">get_type_args</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">item_type</span> <span class="o">=</span> <span class="n">item_types</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">item_types</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">first</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">first</span><span class="p">):</span>
+        <span class="n">item_type</span> <span class="o">=</span> <span class="nb">str</span>
+    <span class="n">is_text</span> <span class="o">=</span> <span class="n">item_type</span> <span class="ow">is</span> <span class="nb">str</span>
+    <span class="n">items</span> <span class="o">=</span> <span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">_unbracketed</span><span class="p">(</span><span class="n">held</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span>
+    <span class="n">mk</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="s2">"_make"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>  <span class="c1"># (that of a namedtuple)</span>
+    <span class="k">return</span> <span class="n">mk</span><span class="p">(</span><span class="n">item</span> <span class="k">if</span> <span class="n">is_text</span> <span class="k">else</span> <span class="n">_plain_value</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">if</span> <span class="n">item</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unbracketed</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The text without the brackets around all of it"""</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s*(?:\[([^\[\]()]*)\]|\(([^\[\]()]*)\))\s*"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">match</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">match</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first_input</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">arg_type</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What an input of type ``arg_type`` shows for ``value``: a list is edited as text"""</span>
+    <span class="n">is_text</span> <span class="o">=</span> <span class="n">arg_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_list_text</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_text</span> <span class="k">else</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_list_text</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">items</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_plain_value</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    &gt;&gt;&gt; [_plain_value(x) for x in ("1", "1.5", "True", "a")]</span>
+<span class="sd">    [1, 1.5, True, 'a']</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">read</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">read</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"True"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"False"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"None"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_compute_node_value</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="n">readers</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compute the value for `node` by calling its function using positional</span>
 <span class="sd">    arguments for POSITIONAL_ONLY parameters and keyword arguments for the</span>
-<span class="sd">    remaining parameters. Values are taken from `st.session_state`.</span>
+<span class="sd">    remaining parameters. Values are taken from the inputs of the page.</span>
 <span class="sd">    """</span>
     <span class="n">func_node</span> <span class="o">=</span> <span class="n">funcs</span><span class="p">[</span><span class="n">node</span><span class="p">]</span>
     <span class="n">func</span> <span class="o">=</span> <span class="n">func_node</span><span class="o">.</span><span class="n">func</span>
@@ -1037,25 +1207,23 @@ window.runMermaid = runMermaid;</script>
     <span class="n">args</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">kwargs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="c1"># If the parameter isn't present in session state but has a default,</span>
-        <span class="c1"># omit it so the function can use its default value.</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">_value_of</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">readers</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="c1"># If the parameter isn't on the page but has a default,</span>
+            <span class="c1"># omit it so the function can use its default value.</span>
             <span class="k">if</span> <span class="n">_has_default</span><span class="p">(</span><span class="n">param</span><span class="p">):</span>
                 <span class="k">continue</span>
-            <span class="c1"># preserve previous behaviour: accessing missing keys will raise</span>
-            <span class="c1"># the same KeyError as before</span>
-            <span class="n">_</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">raise</span>
 
         <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span>
-            <span class="n">args</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
-        <span class="k">elif</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_POSITIONAL</span><span class="p">:</span>
-            <span class="c1"># expect an iterable in session_state[name]</span>
-            <span class="n">args</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">()))</span>
-        <span class="k">elif</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span><span class="p">:</span>
-            <span class="c1"># expect a mapping in session_state[name]</span>
-            <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">{}))</span>
+            <span class="n">args</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_POSITIONAL</span><span class="p">:</span>  <span class="c1"># expect an iterable</span>
+            <span class="n">args</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span><span class="p">:</span>  <span class="c1"># expect a mapping</span>
+            <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
@@ -1078,9 +1246,12 @@ window.runMermaid = runMermaid;</script>
             <span class="k">if</span> <span class="n">dflt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">dflt</span>
         <span class="k">elif</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">:</span>
-            <span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">DFLT_VALS</span><span class="p">[</span><span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">[</span><span class="n">name</span><span class="p">]]</span>
+            <span class="n">annotation</span> <span class="o">=</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">_for_annotation</span><span class="p">(</span><span class="n">DFLT_VALS</span><span class="p">,</span> <span class="n">annotation</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">root_defaults</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)):</span>  <span class="c1"># functions may change it</span>
+            <span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">root_defaults</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">root_defaults</span></div>
 
 
@@ -1165,9 +1336,9 @@ window.runMermaid = runMermaid;</script>
         <span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"arg_types"</span><span class="p">:</span> <span class="p">{}}</span>
         <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">roots</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">:</span>
-                <span class="n">config</span><span class="p">[</span><span class="s2">"arg_types"</span><span class="p">][</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">DFLT_ANNOT_ARGTYPE_MAP</span><span class="p">[</span>
-                    <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">[</span><span class="n">node</span><span class="p">]</span>
-                <span class="p">]</span>
+                <span class="n">config</span><span class="p">[</span><span class="s2">"arg_types"</span><span class="p">][</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="n">_for_annotation</span><span class="p">(</span>
+                    <span class="n">DFLT_ANNOT_ARGTYPE_MAP</span><span class="p">,</span> <span class="n">dag</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">annotations</span><span class="p">[</span><span class="n">node</span><span class="p">],</span> <span class="s2">"num"</span>
+                <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">config</span><span class="p">[</span><span class="s2">"arg_types"</span><span class="p">][</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"num"</span>
         <span class="n">configs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
@@ -1246,8 +1417,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1259,7 +1430,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

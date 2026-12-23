@@ -23,7 +23,7 @@ Utils
 | [`reload_nodes`](#dagapp.utils.reload_nodes)(dag, funcs)                        | Updates all nodes based on the values of the root nodes                                       |
 | [`st_error`](#dagapp.utils.st_error)(message)                               | Raises a streamlit error with the given message                                               |
 | [`static_factory`](#dagapp.utils.static_factory)(dag, nodes, funcs, values, ...)  | Displays the root nodes of a dag                                                              |
-| [`update_nodes`](#dagapp.utils.update_nodes)(dag, node_ch, funcs)               | Updates successors of a changed node                                                          |
+| [`update_nodes`](#dagapp.utils.update_nodes)(dag, node_ch, funcs)               | Updates successors of a changed node, each after the nodes it depends on                      |
 | [`update_static_nodes`](#dagapp.utils.update_static_nodes)(dag, nodes, funcs, col)     | Updates the non-root nodes for a static DAG factory                                           |
 | [`update_vec_nodes`](#dagapp.utils.update_vec_nodes)(dag, nodes, funcs, col)        | Update non root-nodes for vectorized DAG factory                                              |
 | [`vector_factory`](#dagapp.utils.vector_factory)(dag, nodes, funcs, col)          | Displays the root nodes of a vectorized DAG as double sliders                                 |
@@ -102,7 +102,7 @@ Displays the root nodes of a dag
 
 ### dagapp.utils.update_nodes(dag, node_ch, funcs)
 
-Updates successors of a changed node
+Updates successors of a changed node, each after the nodes it depends on
 
 ### dagapp.utils.update_static_nodes(dag, nodes, funcs, col)
 

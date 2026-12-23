@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-09-22 15:36 UTC** from commit <a href="https://github.com/i2mint/dagapp/commit/2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e"><code>2b6bcfa</code></a> on branch <code>master</code>, for **dagapp 0.1.22** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 18:07 UTC** from commit <a href="https://github.com/i2mint/dagapp/commit/486b23b354612dddfbf9285554c1f252e9addbf2"><code>486b23b</code></a> on branch <code>master</code>, for **dagapp 0.1.23** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.22) is behind the latest release on PyPI (0.1.23): `pip install dagapp` gives newer code than these docs describe.
+- The documented version (0.1.23) is behind the latest release on PyPI (0.1.24): `pip install dagapp` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/dagapp/commit/2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e"><code>2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e</code></a> |
+| Commit | <a href="https://github.com/i2mint/dagapp/commit/486b23b354612dddfbf9285554c1f252e9addbf2"><code>486b23b354612dddfbf9285554c1f252e9addbf2</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,18 +28,18 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/dagapp</code> |
-| Run | <a href="https://github.com/i2mint/dagapp/actions/runs/35748321760">35748321760</a> |
+| Run | <a href="https://github.com/i2mint/dagapp/actions/runs/51402296219">51402296219</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e</code> (in the history of the built commit) |
+| Event commit | <code>486b23b354612dddfbf9285554c1f252e9addbf2</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.12 |
-| Sphinx | 9.1.0 |
+| epythet | 0.2.32 |
+| Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
-| Python | 3.12.14 |
+| Python | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/dagapp/0.1.23/">0.1.23</a>, newer than the documented version (0.1.22).
+Latest release: <a href="https://pypi.org/project/dagapp/0.1.24/">0.1.24</a>, newer than the documented version (0.1.23).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/dagapp && cd dagapp
-git checkout 2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e
-pip install "epythet==0.2.12"
+git checkout 486b23b354612dddfbf9285554c1f252e9addbf2
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

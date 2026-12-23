@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "built_at": "2026-09-22T15:36:36Z",
+  "built_at": "2026-12-23T18:07:45Z",
   "package": {
     "name": "dagapp",
-    "version": "0.1.22",
+    "version": "0.1.23",
     "display_name": "dagapp",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e",
-    "short_commit": "2b6bcfa",
+    "commit": "486b23b354612dddfbf9285554c1f252e9addbf2",
+    "short_commit": "486b23b",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/dagapp",
-    "commit_url": "https://github.com/i2mint/dagapp/commit/2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e",
+    "commit_url": "https://github.com/i2mint/dagapp/commit/486b23b354612dddfbf9285554c1f252e9addbf2",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/dagapp",
-    "sha": "2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e",
+    "sha": "486b23b354612dddfbf9285554c1f252e9addbf2",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "35748321760",
-    "run_url": "https://github.com/i2mint/dagapp/actions/runs/35748321760",
+    "run_id": "51402296219",
+    "run_url": "https://github.com/i2mint/dagapp/actions/runs/51402296219",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.12",
-    "sphinx": "9.1.0",
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.14"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.23",
+    "latest": "0.1.24",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/dagapp && cd dagapp\ngit checkout 2b6bcfa5d7a3ee4d6c2488e374a4f95ae5f2c03e\npip install \"epythet==0.2.12\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/dagapp && cd dagapp\ngit checkout 486b23b354612dddfbf9285554c1f252e9addbf2\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.22) is behind the latest release on PyPI (0.1.23): `pip install dagapp` gives newer code than these docs describe."
+      "The documented version (0.1.23) is behind the latest release on PyPI (0.1.24): `pip install dagapp` gives newer code than these docs describe."
     ]
   }
 }

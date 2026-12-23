@@ -234,3 +234,107 @@ def test_a_function_that_changes_a_list_does_not_change_the_first_value():
     for func, first in ((f, []), (g, [1])):
         get_root_values(DAG([func]))["x"].append(5)
         assert get_root_values(DAG([func]))["x"] == first
+
+
+@pytest.mark.parametrize("page_name", PAGES)
+def test_a_range_slider_gives_its_two_ends(page_name):
+    def page(page_name):
+        from meshed import DAG
+        from dagapp import page_funcs
+        from dagapp.base import dag_app
+
+        def width(x=(20, 80), k=1):
+            return (x[1] - x[0]) * k
+
+        config = dict(arg_types=dict(x="slider", k="num"), ranges=dict(x=(0, 100)))
+        dag_app([DAG([width])], getattr(page_funcs, page_name), [config])
+
+    app = AppTest.from_function(page, args=(page_name,), default_timeout=30).run()
+    app.number_input(key="k").set_value(2).run()
+    assert not app.exception, app.exception
+    assert app.session_state["width"] == 120
+    app.slider(key="x").set_value((0, 50)).run()
+    assert not app.exception, app.exception
+    assert app.session_state["width"] == 100
+
+
+def test_a_computed_dict_is_not_the_input_of_another_page():
+    def page():
+        from meshed import DAG
+        from dagapp.base import dag_app
+        from dagapp.page_funcs import StaticPageFunc
+
+        def total(a: int = 1):
+            return {"x": a}
+
+        def twice(total: float = 3.0):
+            return 2 * total
+
+        dag_app([DAG([total]), DAG([twice])], page_factory=StaticPageFunc)
+
+    app = AppTest.from_function(page, default_timeout=30).run()
+    app.number_input(key="a").set_value(5).run()
+    app.sidebar.radio[0].set_value("Twice Calculator").run()
+    assert not app.exception, app.exception
+    assert app.number_input(key="total").value == 3
+
+
+def test_a_text_for_an_iterable_is_read_as_a_list_on_a_static_page():
+    def page():
+        import typing
+        from meshed import DAG
+        from dagapp.base import dag_app
+        from dagapp.page_funcs import StaticPageFunc
+
+        def size(x: typing.Iterable[int] = "1,0,1", k: int = 1):
+            return len(x) * k
+
+        dag_app([DAG([size])], page_factory=StaticPageFunc)
+
+    app = AppTest.from_function(page, default_timeout=30).run()
+    app.number_input(key="k").set_value(2).run()
+    assert not app.exception, app.exception
+    assert app.session_state["size"] == 6
+
+
+@pytest.mark.parametrize(
+    "held", [{"x": [5, 6, 7]}, {"x": {"b": 1, "c": 2, "d": 3}}, {}]
+)
+@pytest.mark.parametrize("default", [[1, 2, 3], {"a": 1, "b": 2, "c": 3}])
+def test_a_page_of_ones_own_may_hold_the_values_themselves(held, default):
+    def page(held, default):
+        import streamlit as st
+        from meshed import DAG
+        from dagapp.utils import get_funcs, reload_nodes, update_nodes
+
+        def size(x=default, k=2):
+            return len(x) * k
+
+        size.__annotations__["x"] = type(default)
+        dag = DAG([size])
+        st.session_state.update(held)
+        reload_nodes(dag, get_funcs(dag))
+        st.session_state["reloaded"] = st.session_state["size"]
+        st.session_state["k"] = 3
+        update_nodes(dag, "k", get_funcs(dag))
+
+    app = AppTest.from_function(page, args=(held, default), default_timeout=30).run()
+    assert not app.exception, app.exception
+    assert (app.session_state["reloaded"], app.session_state["size"]) == (6, 9)
+
+
+def test_what_is_typed_in_a_tuple_keeps_its_type():
+    from collections import namedtuple
+    from functools import partial
+    from unittest.mock import patch
+
+    from dagapp import utils
+
+    Pair = namedtuple("Pair", "a b")
+    with patch.object(utils.st, "session_state", {"x": "2, b"}):
+        read = partial(utils._read_list, "x")
+        assert read((1, "a"), tuple[int, str]) == (2, "b")
+        assert read(Pair(1, "a"), None) == Pair(2, "b")
+        assert read([1], list[int]) == [2, "b"]
+    with patch.object(utils.st, "session_state", {"x": "[3, 4]"}):
+        assert (read([1], list), read([3, 4], list)) == ([3, 4], [3, 4])

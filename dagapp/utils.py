@@ -3,12 +3,14 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
-from collections.abc import Mapping, Iterable
+from collections.abc import Hashable, Mapping, Iterable
 from meshed.itools import successors
 from lined import iterize
 
 import inspect
 from inspect import Parameter
+from types import UnionType
+from typing import Literal, Union, get_args as get_type_args, get_origin
 
 try:
     from i2 import is_not_set
@@ -37,6 +39,9 @@ DFLT_VALS = {
     Iterable[int]: "0,0,0,0",
     Mapping[str, int]: dict(tp=0, fn=0, fp=0, tn=0),
     bool: False,
+    str: "",
+    list: [],
+    dict: {},
 }
 
 DFLT_ANNOT_ARGTYPE_MAP = {
@@ -47,6 +52,39 @@ DFLT_ANNOT_ARGTYPE_MAP = {
     list: "list",
     dict: "dict",
 }
+
+
+def _plain_type(annotation):
+    """The type to choose an input by, for annotations that aren't plain types.
+
+    >>> from typing import Optional
+    >>> [_plain_type(a).__name__ for a in (list[int], Optional[str], Literal["a"], "int")]
+    ['list', 'str', 'str', 'int']
+    >>> _plain_type(Iterable[str]), _plain_type(Mapping)
+    (<class 'list'>, <class 'dict'>)
+    """
+    if isinstance(annotation, str):  # from __future__ import annotations
+        types = {type_.__name__: type_ for type_ in DFLT_ANNOT_ARGTYPE_MAP}
+        return types.get(annotation, annotation)
+    origin = get_origin(annotation)
+    if origin in (Union, UnionType):
+        types = [t for t in get_type_args(annotation) if t is not type(None)]
+        return _plain_type(types[0])
+    if origin is Literal:
+        return type(get_type_args(annotation)[0])
+    type_ = origin or annotation
+    if isinstance(type_, type) and inspect.isabstract(type_):  # Iterable, Mapping...
+        plain = dict if issubclass(type_, Mapping) else list
+        return plain if issubclass(plain, type_) else type_
+    return type_
+
+
+def _for_annotation(table, annotation, default):
+    """The value of ``table`` for ``annotation``, or for its plain type, or ``default``"""
+    if isinstance(annotation, Hashable) and annotation in table:
+        return table[annotation]
+    return table.get(_plain_type(annotation), default)
+
 
 ARG_TYPE_WIDGET_MAP = {
     "num": st.number_input,
@@ -174,7 +212,7 @@ def get_kwargs(node, funcs):
                 tn=st.session_state[f"{arg}_tn"],
             )
         else:
-            kwargs[arg] = st.session_state[arg]
+            kwargs[arg] = _read_input(arg, funcs[node].sig.parameters[arg])
     return kwargs
 
 
@@ -243,6 +281,8 @@ def display_node(node, arg_types, ranges, values, st_kwargs):
             )
         else:
             widget = ARG_TYPE_WIDGET_MAP[arg_types[node]]
+            if isinstance(st_kwargs["value"], (list, tuple)):  # as the text to edit
+                st_kwargs["value"] = ", ".join(map(str, st_kwargs["value"]))
             widget(node, **st_kwargs)
     else:
         st.number_input(node, **st_kwargs)
@@ -277,14 +317,49 @@ def reload_nodes(dag, funcs):
 
 def update_nodes(dag, node_ch, funcs):
     """
-    Updates successors of a changed node
+    Updates successors of a changed node, each after the nodes it depends on
     """
-    sub_nodes = [
-        node for node in list(successors(dag.graph, node_ch)) if isinstance(node, str)
-    ]
+    to_update = set(successors(dag.graph, node_ch))
+    for node in dag.var_nodes:
+        if node in to_update:
+            st.session_state[node] = _compute_node_value(node, funcs)
 
-    for node in sub_nodes:
-        st.session_state[node] = _compute_node_value(node, funcs)
+
+def _number_or_text(text):
+    """
+    >>> [_number_or_text(x) for x in ("1", "1.5", "a")]
+    [1, 1.5, 'a']
+    """
+    for read in (int, float):
+        try:
+            return read(text)
+        except ValueError:
+            pass
+    return text
+
+
+def _read_input(name, param):
+    """
+    The value of the input ``name``: the list that a text stands for, or the dict whose
+    values have an input each, if this is what ``param`` is annotated as.
+    """
+    plain_type = _plain_type(param.annotation)
+    if plain_type is dict and name not in st.session_state:
+        first = _for_annotation(DFLT_VALS, param.annotation, {})
+        first = param.default if _has_default(param) else first
+        return {k: st.session_state.get(f"{name}_{k}", v) for k, v in first.items()}
+    value = st.session_state[name]
+    if plain_type is list and isinstance(value, str):
+        item_type = next(iter(get_type_args(param.annotation)), None)
+        read = item_type if item_type in (int, float, str) else _number_or_text
+        return [read(item.strip()) for item in value.split(",") if item.strip()]
+    return value
+
+
+def _is_given_as_dict(param):
+    """Whether the page has an input for each value of ``param``, and none for itself"""
+    is_dict = _plain_type(param.annotation) is dict
+    return is_dict and (not _has_default(param) or isinstance(param.default, Mapping))
 
 
 def _compute_node_value(node, funcs):
@@ -301,7 +376,7 @@ def _compute_node_value(node, funcs):
     for name, param in sig.parameters.items():
         # If the parameter isn't present in session state but has a default,
         # omit it so the function can use its default value.
-        if name not in st.session_state:
+        if name not in st.session_state and not _is_given_as_dict(param):
             if _has_default(param):
                 continue
             # preserve previous behaviour: accessing missing keys will raise
@@ -309,7 +384,7 @@ def _compute_node_value(node, funcs):
             _ = st.session_state[name]
 
         if param.kind == Parameter.POSITIONAL_ONLY:
-            args.append(st.session_state[name])
+            args.append(_read_input(name, param))
         elif param.kind == Parameter.VAR_POSITIONAL:
             # expect an iterable in session_state[name]
             args.extend(st.session_state.get(name, ()))
@@ -317,7 +392,7 @@ def _compute_node_value(node, funcs):
             # expect a mapping in session_state[name]
             kwargs.update(st.session_state.get(name, {}))
         else:
-            kwargs[name] = st.session_state[name]
+            kwargs[name] = _read_input(name, param)
 
     return func(*args, **kwargs)
 
@@ -338,7 +413,8 @@ def get_root_values(dag):
             if dflt is not None:
                 root_defaults[name] = dflt
         elif name in dag.sig.annotations:
-            root_defaults[name] = DFLT_VALS[dag.sig.annotations[name]]
+            annotation = dag.sig.annotations[name]
+            root_defaults[name] = _for_annotation(DFLT_VALS, annotation, 0.0)
         else:
             root_defaults[name] = 0.0
     return root_defaults
@@ -407,9 +483,9 @@ def get_default_configs(dags):
         config = {"arg_types": {}}
         for node in dag.roots:
             if node in dag.sig.annotations:
-                config["arg_types"][node] = DFLT_ANNOT_ARGTYPE_MAP[
-                    dag.sig.annotations[node]
-                ]
+                config["arg_types"][node] = _for_annotation(
+                    DFLT_ANNOT_ARGTYPE_MAP, dag.sig.annotations[node], "num"
+                )
             else:
                 config["arg_types"][node] = "num"
         configs.append(config)

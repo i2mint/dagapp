@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable, Mapping
 from inspect import Parameter
-from typing import Any, Literal, Optional, TypedDict, Union
+from typing import Any, Literal, Optional, Protocol, TypedDict, Union
 
 import pytest
 from meshed import DAG
@@ -13,6 +13,10 @@ from dagapp.utils import get_default_configs, get_root_values
 
 class Point(TypedDict):
     x: int
+
+
+class Sized(Protocol):
+    def size(self): ...
 
 
 def _two_paths_app():
@@ -86,6 +90,9 @@ PAGES = ["SimplePageFunc", "StaticPageFunc"]
         (list, NO_DEFAULT, []),
         (list[int], [1, 2], [1, 2]),
         (list[str], ["1", "b"], ["1", "b"]),
+        (Iterable[int], NO_DEFAULT, [0, 0, 0, 0]),
+        (list, ["a, b", "c"], ["a, b", "c"]),
+        (list, [True, None, [1, 2]], [True, None, [1, 2]]),
         (dict, NO_DEFAULT, {}),
         (dict[str, int], {"a": 1, "b": 2}, {"a": 1, "b": 2}),
     ],
@@ -124,7 +131,7 @@ def test_what_is_typed_in_a_list_or_a_dict_reaches_the_function(page_name):
         (Literal["a", "b"], "", "text"),
         (list[int], [], "list"),
         (dict[str, int], {}, "dict"),
-        (Iterable[int], "0,0,0,0", "list"),
+        (Iterable[int], [0, 0, 0, 0], "list"),
         (Iterable[str], [], "list"),
         (Mapping[str, float], {}, "dict"),
         (Union[None, str, int], "", "text"),
@@ -132,6 +139,7 @@ def test_what_is_typed_in_a_list_or_a_dict_reaches_the_function(page_name):
         (Point, 0.0, "num"),
         (tuple, 0.0, "num"),
         ("Unknown", 0.0, "num"),
+        (Sized, 0.0, "num"),
     ],
 )
 def test_every_annotation_has_a_first_value_and_an_input(annotation, value, arg_type):
@@ -141,3 +149,88 @@ def test_every_annotation_has_a_first_value_and_an_input(annotation, value, arg_
     dag = DAG([func])
     assert get_root_values(dag) == {"x": value}
     assert get_default_configs([dag]) == [{"arg_types": {"x": arg_type}}]
+
+
+@pytest.mark.parametrize("text", ["a,b,c", "1, 2"])
+@pytest.mark.parametrize("annotation", [list, Iterable[str], Optional[list]])
+def test_a_computed_text_is_not_read_as_a_list(text, annotation):
+    def page(text, annotation):
+        import streamlit as st
+        from meshed import DAG
+        from dagapp.base import dag_app
+        from dagapp.page_funcs import StaticPageFunc
+
+        got = st.session_state.setdefault("got", [])
+
+        def words(raw: str = text):
+            return raw
+
+        def n(words, k: float = 1.0):
+            got.append(words)
+            return len(words) * k
+
+        n.__annotations__["words"] = annotation
+        dag_app([DAG([words, n])], page_factory=StaticPageFunc)
+
+    app = AppTest.from_function(page, args=(text, annotation), default_timeout=30)
+    app.run().number_input(key="k").set_value(2.0).run()
+    assert not app.exception, app.exception
+    assert app.session_state["got"][-1] == text
+
+
+def test_a_computed_dict_reaches_the_next_function():
+    def page():
+        from meshed import DAG
+        from dagapp.base import dag_app
+        from dagapp.page_funcs import StaticPageFunc
+
+        def counts(a: int = 1):
+            return {"x": a, "y": 2}
+
+        def total(counts: dict, k: int = 1):
+            return sum(counts.values()) * k
+
+        dag_app([DAG([counts, total])], page_factory=StaticPageFunc)
+
+    app = AppTest.from_function(page, default_timeout=30).run()
+    app.number_input(key="a").set_value(5).run()
+    assert not app.exception, app.exception
+    assert app.session_state["total"] == 7
+    assert app.session_state["counts_x"] == 5
+
+
+@pytest.mark.parametrize("page_name", PAGES)
+def test_the_input_type_of_the_config_decides_how_a_value_is_read(page_name):
+    def page(page_name):
+        import streamlit as st
+        from meshed import DAG
+        from dagapp import page_funcs
+        from dagapp.base import dag_app
+
+        got = st.session_state.setdefault("got", [])
+
+        def f(items=(1, 2), weights={"a": 1}, word: list = "a, b", k=1):  # noqa: B006
+            got.append((items, weights, word))
+            return k
+
+        arg_types = dict(items="list", weights="dict", word="text", k="num")
+        page_factory = getattr(page_funcs, page_name)
+        dag_app([DAG([f])], page_factory, [{"arg_types": arg_types}])
+
+    app = AppTest.from_function(page, args=(page_name,), default_timeout=30).run()
+    app.number_input(key="k").set_value(2).run()
+    assert not app.exception, app.exception
+    assert app.session_state["got"][-1] == ((1, 2), {"a": 1}, "a, b")
+    app.number_input(key="weights_a").set_value(7)
+    app.text_input(key="items").set_value("3, 4.5, True").run()
+    assert not app.exception, app.exception
+    assert ((3, 4.5, True), {"a": 7}, "a, b") in app.session_state["got"]
+
+
+def test_a_function_that_changes_a_list_does_not_change_the_first_value():
+    def f(x: list): ...
+    def g(x=[1]): ...  # noqa: B006
+
+    for func, first in ((f, []), (g, [1])):
+        get_root_values(DAG([func]))["x"].append(5)
+        assert get_root_values(DAG([func]))["x"] == first
